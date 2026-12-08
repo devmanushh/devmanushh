@@ -22,8 +22,12 @@ export const homeSectionDoodles = {
     { type: 'compass', x: '96%', y: '60%', size: 25, rotate: 10 },
   ],
   note: [
-    { type: 'letter', x: '4%', y: '20%', size: 27, rotate: -7 },
-    { type: 'star', x: '96%', y: '74%', size: 18, rotate: 12 },
+    { type: 'shell', x: '5%', y: '18%', size: 25, rotate: -12 },
+    { type: 'butterfly', x: '93%', y: '17%', size: 24, rotate: 10 },
+    { type: 'kite', x: '7%', y: '68%', size: 34, rotate: -9 },
+    { type: 'telescope', x: '93%', y: '67%', size: 31, rotate: 8 },
+    { type: 'music', x: '14%', y: '88%', size: 20, rotate: 7 },
+    { type: 'satellite', x: '87%', y: '87%', size: 22, rotate: -8 },
   ],
 } satisfies Record<'chapters' | 'now' | 'note', DoodlePlacement[]>
 

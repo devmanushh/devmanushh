@@ -6,6 +6,7 @@ import { ContactLinks } from '@/components/home/ContactLinks'
 import { PersonalBlog } from '@/components/home/PersonalBlog'
 import { Playground } from '@/components/home/Playground'
 import { HeroDoodleWorld, HomeSectionDoodles, JourneyDivider } from '@/components/illustrations/DoodleWorld'
+import { HikingJourney } from '@/components/illustrations/HikingJourney'
 import { site } from '@/content/site'
 
 export default function HomePage() {
@@ -46,10 +47,14 @@ export default function HomePage() {
 
       <section className="personal-note" id="note" aria-labelledby="note-title">
         <HomeSectionDoodles section="note" />
-        <p className="eyebrow">{site.note.eyebrow}</p>
-        <blockquote id="note-title">“{site.note.body}”</blockquote>
-        <p>{site.note.signature}</p>
+        <div className="personal-note__copy">
+          <h2 id="note-title">{site.note.title}</h2>
+          <p>{site.note.body}</p>
+          <p>{site.note.signature}</p>
+        </div>
       </section>
+
+      <HikingJourney />
 
       <footer className="site-footer">
         <div className="site-footer__inner">

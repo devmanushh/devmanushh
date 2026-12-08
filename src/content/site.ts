@@ -89,9 +89,9 @@ export const site = {
     body: 'This archive is being assembled with care. A place for the work, the questions, and the moments that make up a life.',
   },
   note: {
-    eyebrow: 'A personal note',
-    body: 'There is no finished version of a person. Only the next honest page.',
-    signature: '— Still becoming',
+    title: 'A personal note',
+    body: 'Truthfully, I am still figuring things out. Some weeks I make real progress; some weeks I lose the thread, take a walk, and come back with a clearer head. This space is for those in-between bits too: the small wins, the unfinished ideas, and the people and moments that keep me moving.',
+    signature: 'Still becoming',
   },
   discoveries: {
     label: 'Small discoveries',

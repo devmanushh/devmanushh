@@ -17,6 +17,7 @@ function toPoints(points: Point[]) {
 const baselineXs = Array.from({ length: 94 }, (_, index) => -30 + index * 18)
 const upperRail = toPoints(baselineXs.map((x) => ({ x, y: baselineY(x) - 5 })))
 const lowerRail = toPoints(baselineXs.map((x) => ({ x, y: baselineY(x) + 5 })))
+const trackShadow = toPoints(baselineXs.map((x) => ({ x, y: baselineY(x) + 19 })))
 const baselineTies = Array.from({ length: 61 }, (_, index) => 4 + index * 27)
 const trainMotionPath = `M${toPoints(Array.from({ length: 111 }, (_, index) => {
   const x = -180 + index * 18
@@ -24,34 +25,28 @@ const trainMotionPath = `M${toPoints(Array.from({ length: 111 }, (_, index) => {
 }))
   .replaceAll(' ', 'L')}`
 
-const heartCenter = { x: 1230, y: 428 }
-const heartScale = 11
+const stationX = 1090
+const stationY = baselineY(stationX)
+const trainDurationSeconds = 47
+const stationProgress = (stationX + 180) / 1980
+const stationArrivalTime = 0.6
+const stationDepartureTime = stationArrivalTime + 2 / trainDurationSeconds
 
-function heartPoint(t: number, offset: number) {
-  const cosine = Math.cos(t)
-  const sine = Math.sin(t)
-  const x = heartCenter.x + heartScale * 16 * sine ** 3
-  const y = heartCenter.y - heartScale * (13 * cosine - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))
-  const next = t + 0.001
-  const nextX = heartCenter.x + heartScale * 16 * Math.sin(next) ** 3
-  const nextY = heartCenter.y - heartScale * (13 * Math.cos(next) - 5 * Math.cos(2 * next) - 2 * Math.cos(3 * next) - Math.cos(4 * next))
-  const tangentX = nextX - x
-  const tangentY = nextY - y
-  const length = Math.hypot(tangentX, tangentY)
-
-  return {
-    x: x - (tangentY / length) * offset,
-    y: y + (tangentX / length) * offset,
-  }
+function RailwayStation() {
+  return (
+    <g className="journey-rail__station" transform={`translate(${stationX - 118} ${stationY - 188})`} aria-hidden="true">
+      <path className="journey-rail__station-platform" d="M0 182h240M13 176h214" />
+      <path className="journey-rail__station-building" d="M34 176V76h138v100Z" />
+      <path className="journey-rail__station-roof" d="m12 80 91-61 91 61Z" />
+      <path className="journey-rail__station-roof" d="M146 50V24h17v38" />
+      <path className="journey-rail__station-door" d="M91 176v-50h29v50M56 108h20v24H56Zm72 0h20v24h-20Z" />
+      <circle className="journey-rail__station-clock" cx="104" cy="76" r="13" />
+      <path className="journey-rail__station-clock-hands" d="M104 76V68m0 8 6 4" />
+      <path className="journey-rail__station-sign" d="M204 176V98m-17 0h35v20h-35Z" />
+      <path className="journey-rail__station-smoke" d="M158 20c11-8 7-19 0-24m14 22c11-8 7-18 0-23" />
+    </g>
+  )
 }
-
-const heartSteps = Array.from({ length: 121 }, (_, index) => (Math.PI * 2 * index) / 120)
-const heartOuterRail = toPoints(heartSteps.map((t) => heartPoint(t, -5)))
-const heartInnerRail = toPoints(heartSteps.map((t) => heartPoint(t, 5)))
-const heartTies = Array.from({ length: 31 }, (_, index) => {
-  const t = (Math.PI * 2 * index) / 30
-  return { from: heartPoint(t, -12), to: heartPoint(t, 12) }
-})
 
 function subscribeToReducedMotion(onStoreChange: () => void) {
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -109,8 +104,8 @@ export function JourneyRail() {
 
   return (
     <section className="journey-rail" aria-label={journeyRailCopy.label}>
-      <svg className="journey-rail__illustration" viewBox="0 0 1600 900" aria-label={journeyRailCopy.illustrationAlt}>
-        <path className="journey-rail__ground" d="M0 655c220-48 415 38 635-4 236-45 496 30 965-9" />
+      <svg className="journey-rail__illustration" viewBox="0 365 1600 355" aria-label={journeyRailCopy.illustrationAlt}>
+        <polyline className="journey-rail__ground" points={trackShadow} />
 
         <polyline className="journey-rail__rail" points={upperRail} />
         <polyline className="journey-rail__rail" points={lowerRail} />
@@ -121,11 +116,7 @@ export function JourneyRail() {
           })}
         </g>
 
-        <polyline className="journey-rail__rail" points={heartOuterRail} />
-        <polyline className="journey-rail__rail" points={heartInnerRail} />
-        <g className="journey-rail__sleepers" aria-hidden="true">
-          {heartTies.map(({ from, to }, index) => <line key={index} x1={from.x} y1={from.y} x2={to.x} y2={to.y} />)}
-        </g>
+        <RailwayStation />
 
         <g className="journey-rail__birds" aria-hidden="true">
           <path d="M1010 285c9-11 19-11 28 0 9-11 19-11 28 0" />
@@ -141,7 +132,17 @@ export function JourneyRail() {
           onClick={playTrainSound}
           onKeyDown={handleTrainKeyDown}
         >
-          {prefersReducedMotion ? null : <animateMotion path={trainMotionPath} dur="45s" rotate="auto" repeatCount="indefinite" />}
+          {prefersReducedMotion ? null : (
+            <animateMotion
+              path={trainMotionPath}
+              dur={`${trainDurationSeconds}s`}
+              rotate="auto"
+              repeatCount="indefinite"
+              calcMode="linear"
+              keyPoints={`0;${stationProgress};${stationProgress};1`}
+              keyTimes={`0;${stationArrivalTime};${stationDepartureTime};1`}
+            />
+          )}
           <g className="journey-rail__train" transform="translate(-28 -84)">
             <path className="journey-rail__smoke" d="M88 22c26-14 30-34 17-47-13-13-3-27 16-33" />
             <path className="journey-rail__smoke" d="M106 4c13-11 11-25 2-33" />
