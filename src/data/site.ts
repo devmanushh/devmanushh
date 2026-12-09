@@ -39,7 +39,6 @@ export const site = {
   },
   playground: {
     eyebrow: 'The playground',
-    title: 'A shelf for unfinished experiments.',
     introduction:
       'A growing collection of small ideas, interface studies, and side quests that are teaching me something new.',
     items: [
@@ -64,29 +63,28 @@ export const site = {
     ],
   },
   contact: {
-    eyebrow: 'A note away',
-    title: 'Let’s make something worth remembering.',
-    introduction:
-      'Have a thoughtful project, a useful question, or simply want to say hello? These are the best places to find me.',
+    eyebrow: 'Elsewhere',
+    handleNote: 'Socials & other handles — the small corners where I leave a trail.',
     links: [
       {
         label: 'Email',
         value: 'devdas1907@gmail.com',
         href: 'mailto:devdas1907@gmail.com',
         doodle: 'letter',
+        note: 'for projects, questions, and a thoughtful hello',
       },
       {
         label: 'GitHub',
-        value: 'github.com/devmanushh',
+        value: '@devmanushh',
         href: 'https://github.com/devmanushh',
         doodle: 'terminal',
+        note: 'for the things I am building in public',
       },
     ],
   },
   now: {
-    eyebrow: 'Currently / now',
-    title: 'Gathering the pieces, slowly.',
-    body: 'This archive is being assembled with care. A place for the work, the questions, and the moments that make up a life.',
+    eyebrow: 'Currently',
+    body: 'Right now, I am making room for slow, curious work: ideas worth following, things worth improving, and ordinary moments worth keeping. The direction is still taking shape, but that is part of the point—I am paying attention as I go.',
   },
   note: {
     title: 'A personal note',

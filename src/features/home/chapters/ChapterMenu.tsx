@@ -1,4 +1,4 @@
-import { HomeSectionDoodles } from '@/components/illustrations/DoodleWorld'
+import { HomeSectionDoodles } from '@/features/home/visuals/DoodleWorld'
 
 import { ChapterOrbit } from './ChapterOrbit'
 import { JourneyRail } from './JourneyRail'

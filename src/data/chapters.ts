@@ -32,9 +32,9 @@ export const chapterOrbitPositions = [
 
 export const chapters: Chapter[] = [
   { number: '01', label: 'Work & Career', subtitle: 'professional journey', href: '/career', doodle: 'person-repairing' },
-  { number: '02', label: 'The Learning Curve', subtitle: 'studies, growth, knowledge', href: '/#journal', doodle: 'person-reading' },
-  { number: '03', label: 'Somewhere Else', subtitle: 'travel, places, memories', href: '/#now', doodle: 'person-walking' },
-  { number: '04', label: 'Through My Lens', subtitle: 'photography, vlogs, visual stories', href: '/#now', doodle: 'person-camera' },
-  { number: '05', label: 'Elsewhere', subtitle: 'socials, internet presence, links', href: '/#contact', doodle: 'speech' },
-  { number: '06', label: 'The Playground', subtitle: 'experiments, side projects, curious ideas', href: '/#playground', doodle: 'rocket' },
+  { number: '02', label: 'The Learning Curve', subtitle: 'studies, growth, knowledge', href: '/learning', doodle: 'person-reading' },
+  { number: '03', label: 'Somewhere Else', subtitle: 'travel, places, memories', href: '/travel', doodle: 'person-walking' },
+  { number: '04', label: 'Through My Lens', subtitle: 'photography, vlogs, visual stories', href: '/lens', doodle: 'person-camera' },
+  { number: '05', label: 'Elsewhere', subtitle: 'socials, internet presence, links', href: '/elsewhere', doodle: 'speech' },
+  { number: '06', label: 'The Playground', subtitle: 'experiments, side projects, curious ideas', href: '/playground', doodle: 'rocket' },
 ]

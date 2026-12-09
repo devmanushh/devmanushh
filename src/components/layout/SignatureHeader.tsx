@@ -4,9 +4,9 @@ import type { MouseEvent, PointerEvent } from 'react'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 
-import { DoodleAvatar } from '@/components/character/DoodleAvatar'
+import { DoodleAvatar } from '@/components/illustrations/characters/DoodleAvatar'
 import { Doodle } from '@/components/illustrations/Doodle'
-import { site } from '@/content/site'
+import { site } from '@/data/site'
 
 import styles from './SignatureHeader.module.css'
 

@@ -75,6 +75,14 @@
   .greeting { top: -0.85rem; font-size: 0.84rem; }
 }
 
+@media (max-width: 390px) {
+  .avatar { width: 2.4rem; height: 2.08rem; }
+}
+
+@media (max-width: 320px) {
+  .avatar { width: 2.18rem; height: 1.9rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .eyes,
   .button:hover .waveArm,

@@ -1,4 +1,5 @@
-import { site } from '@/content/site'
+import { site } from '@/data/site'
+import { SectionMarker } from '@/components/illustrations/SectionMarker'
 
 export function PersonalBlog() {
   const { blog } = site
@@ -6,7 +7,7 @@ export function PersonalBlog() {
   return (
     <section className="personal-blog" id="journal" aria-labelledby="journal-title">
       <div className="personal-blog__heading">
-        <p className="eyebrow">{blog.eyebrow}</p>
+        <p className="eyebrow"><SectionMarker icon="pencil">{blog.eyebrow}</SectionMarker></p>
 
         <div>
           <h2 id="journal-title">{blog.title}</h2>

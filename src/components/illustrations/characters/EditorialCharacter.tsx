@@ -1,7 +1,7 @@
 import Image from 'next/image'
 
 import { Doodle } from '@/components/illustrations/Doodle'
-import { site } from '@/content/site'
+import { site } from '@/data/site'
 
 type EditorialCharacterProps = {
   placement?: 'accent' | 'hero' | 'orbit'

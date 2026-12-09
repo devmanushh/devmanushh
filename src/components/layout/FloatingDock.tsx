@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 import { Doodle } from '@/components/illustrations/Doodle'
-import { site } from '@/content/site'
+import { site } from '@/data/site'
 
 export function FloatingDock() {
   const [isMessageOpen, setIsMessageOpen] = useState(false)

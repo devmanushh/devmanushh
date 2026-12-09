@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type KeyboardEvent } from 'react'
 
-import { journeyRailCopy } from '@/content/chapters'
+import { journeyRailCopy } from '@/data/chapters'
 
 type Point = { x: number; y: number }
 

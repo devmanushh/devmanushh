@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { site } from '@/content/site'
+import { site } from '@/data/site'
 
 import styles from './DoodleAvatar.module.css'
 

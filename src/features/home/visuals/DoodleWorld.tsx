@@ -1,14 +1,13 @@
 'use client'
 
-import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
-import { heroEditorialDoodles, homeSectionDoodles } from '@/content/doodles'
-import { site } from '@/content/site'
-import type { DoodlePlacement, EditorialDoodlePlacement } from '@/types/doodles'
+import { heroDoodles, homeSectionDoodles } from '@/data/doodles'
+import { site } from '@/data/site'
+import type { DoodlePlacement } from '@/types/doodles'
 
-import { Doodle } from './Doodle'
+import { Doodle } from '@/components/illustrations/Doodle'
 
 function subscribeToLocalTime(onStoreChange: () => void) {
   const timer = window.setInterval(onStoreChange, 60_000)
@@ -25,13 +24,12 @@ function getServerHour() {
 
 type PlacementProps = {
   doodle: DoodlePlacement
-  className?: string
 }
 
-function PlacedDoodle({ doodle, className = '' }: PlacementProps) {
+function PlacedDoodle({ doodle }: PlacementProps) {
   return (
     <span
-      className={`placed-doodle ${className}`}
+      className="placed-doodle"
       style={{
         '--doodle-x': doodle.x,
         '--doodle-y': doodle.y,
@@ -39,22 +37,6 @@ function PlacedDoodle({ doodle, className = '' }: PlacementProps) {
       } as CSSProperties}
     >
       <Doodle type={doodle.type} size={doodle.size} />
-    </span>
-  )
-}
-
-function EditorialDoodle({ doodle }: { doodle: EditorialDoodlePlacement }) {
-  return (
-    <span
-      className={`editorial-doodle editorial-doodle--${doodle.id}`}
-      style={{
-        '--editorial-doodle-x': doodle.x,
-        '--editorial-doodle-y': doodle.y,
-        '--editorial-doodle-width': doodle.width,
-        '--editorial-doodle-rotate': `${doodle.rotate}deg`,
-      } as CSSProperties}
-    >
-      <Image src={doodle.src} alt="" width={1536} height={1024} sizes="(max-width: 760px) 0px, 18vw" />
     </span>
   )
 }
@@ -77,8 +59,10 @@ export function HeroDoodleWorld() {
 
   return (
     <div className="doodle-world" aria-label={site.discoveries.label}>
-      <div className="doodle-world__editorial-ornaments" aria-hidden="true">
-        {heroEditorialDoodles.map((doodle) => <EditorialDoodle key={doodle.id} doodle={doodle} />)}
+      <div className="doodle-world__hero-ornaments" aria-hidden="true">
+        {heroDoodles.map((doodle, index) => (
+          <PlacedDoodle key={`${doodle.type}-${index}`} doodle={doodle} />
+        ))}
       </div>
 
       <p className="doodle-world__time" aria-label={isNight ? site.discoveries.night : site.discoveries.day}>
@@ -141,21 +125,4 @@ export function HomeSectionDoodles({ section }: HomeSectionDoodlesProps) {
   )
 }
 
-type JourneyDividerProps = {
-  journey: 'flight' | 'rail'
-}
-
-export function JourneyDivider({ journey }: JourneyDividerProps) {
-  const isFlight = journey === 'flight'
-
-  return (
-    <div className={`journey-divider journey-divider--${journey}`} aria-hidden="true">
-      <svg viewBox="0 0 1200 160" preserveAspectRatio="none">
-        <path d={isFlight ? 'M0 100C180 10 280 160 460 85s230-90 360-12 210 33 380-75' : 'M0 110C210 65 300 128 500 104s390-55 700-7'} />
-      </svg>
-      <Doodle type={isFlight ? 'airplane' : 'train'} size={isFlight ? 54 : 68} className="journey-divider__lead" />
-      <Doodle type={isFlight ? 'cloud' : 'mountain'} size={isFlight ? 35 : 49} className="journey-divider__detail" />
-    </div>
-  )
-}
 

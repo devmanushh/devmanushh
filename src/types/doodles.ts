@@ -66,14 +66,5 @@ export type DoodlePlacement = {
   y: string
   size: number
   rotate?: number
-  className?: string
 }
 
-export type EditorialDoodlePlacement = {
-  id: string
-  src: string
-  x: string
-  y: string
-  width: string
-  rotate: number
-}

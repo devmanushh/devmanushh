@@ -1,15 +1,16 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
-import { EditorialCharacter } from '@/components/character/EditorialCharacter'
+import { EditorialCharacter } from '@/components/illustrations/characters/EditorialCharacter'
 import { Doodle } from '@/components/illustrations/Doodle'
-import { chapterOrbitCopy, chapterOrbitPositions, chapters } from '@/content/chapters'
+import { SectionMarker } from '@/components/illustrations/SectionMarker'
+import { chapterOrbitCopy, chapterOrbitPositions, chapters } from '@/data/chapters'
 
 export function ChapterOrbit() {
   return (
     <div className="chapter-orbit" aria-label={chapterOrbitCopy.label}>
       <header className="chapter-orbit__heading">
-        <p className="eyebrow">{chapterOrbitCopy.eyebrow}</p>
+        <p className="eyebrow"><SectionMarker icon="planet">{chapterOrbitCopy.eyebrow}</SectionMarker></p>
         <h2 id="chapters-title">{chapterOrbitCopy.title}</h2>
         <p>{chapterOrbitCopy.note}</p>
       </header>
